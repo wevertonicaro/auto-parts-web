@@ -1,0 +1,402 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Public+Sans:wght@400;600&display=swap');
+
+.login {
+    --night: #0e1b2c;
+    --line: #c9dbef;
+    --line-soft: #8fa6c0;
+    --ink: #0e1b2c;
+    --ink-soft: #4a5b70;
+    --paper: #edf0f3;
+    --sheet: #f8fafb;
+    --signal: #2447f5;
+    --signal-dark: #1b38c9;
+    --danger: #c62d28;
+    --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    font-family: 'Public Sans', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+.login,
+.login *,
+.login *::before,
+.login *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- painel da marca ---------- */
+
+.login__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: clamp(28px, 4vw, 56px);
+    background: var(--night);
+    color: #f3f7fb;
+}
+
+.login__wordmark {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.login__figure {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login__headline {
+    max-width: 12ch;
+    margin: 0 0 14px;
+    font-family: var(--display);
+    font-size: clamp(40px, 4.6vw, 68px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.01em;
+}
+
+.login__lead {
+    max-width: 38ch;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--line-soft);
+}
+
+/* ---------- vista explodida ---------- */
+
+.plug {
+    width: min(100%, 440px);
+    height: auto;
+    max-height: 56vh;
+    overflow: visible;
+}
+
+.plug .part rect,
+.plug .part path {
+    fill: var(--night);
+    stroke: var(--line);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+.plug line {
+    stroke: var(--line);
+    stroke-width: 1.5;
+}
+
+.plug .plug__axis {
+    stroke: var(--line-soft);
+    stroke-width: 1;
+    stroke-dasharray: 14 5 2 5;
+    opacity: 0.6;
+}
+
+.plug__callout line {
+    stroke: var(--line-soft);
+    stroke-width: 1;
+}
+
+.plug__callout circle {
+    fill: var(--night);
+    stroke: var(--line-soft);
+    stroke-width: 1;
+}
+
+.plug__num {
+    font-family: var(--display);
+    font-size: 13px;
+    font-weight: 600;
+    fill: #f3f7fb;
+}
+
+.plug__name {
+    font-family: 'Public Sans', system-ui, sans-serif;
+    font-size: 13px;
+    fill: var(--line);
+}
+
+/* A única sequência animada da página: as peças se encaixam e a vela faísca. */
+.plug .part {
+    animation: assemble 1.15s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+    animation-delay: calc(0.45s + var(--i) * 0.12s);
+}
+
+.part--body {
+    --dy: 0px;
+    --i: 0;
+}
+
+.part--electrode {
+    --dy: 110px;
+    --i: 0;
+}
+
+.part--gasket {
+    --dy: 60px;
+    --i: 1;
+}
+
+.part--insulator {
+    --dy: -34px;
+    --i: 2;
+}
+
+.part--terminal {
+    --dy: -70px;
+    --i: 3;
+}
+
+@keyframes assemble {
+    from {
+        transform: translateY(var(--dy));
+    }
+}
+
+.plug .spark {
+    opacity: 0;
+    animation: flash 0.8s linear 2.1s 1 both;
+}
+
+.plug .spark path {
+    fill: none;
+    stroke: #eafbff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 4px #7fd8ff);
+}
+
+@keyframes flash {
+    0% {
+        opacity: 0;
+    }
+    8% {
+        opacity: 1;
+    }
+    22% {
+        opacity: 0.15;
+    }
+    34% {
+        opacity: 1;
+    }
+    60% {
+        opacity: 0.3;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* ---------- painel do formulário ---------- */
+
+.login__panel {
+    display: grid;
+    place-items: center;
+    padding: clamp(20px, 4vw, 56px);
+}
+
+.login__shell {
+    width: 100%;
+    max-width: 440px;
+}
+
+.login__mobile-brand {
+    display: none;
+    margin: 0 0 20px;
+    font-family: var(--display);
+    font-size: 30px;
+    font-weight: 600;
+}
+
+/* O formulário é uma legenda de desenho técnico: células separadas por filetes. */
+.block {
+    background: var(--sheet);
+    border: 2px solid var(--ink);
+}
+
+.block__head {
+    padding: 26px 20px 22px;
+}
+
+.block__title {
+    margin: 0 0 8px;
+    font-family: var(--display);
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.block__hint {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+}
+
+.block__error {
+    display: grid;
+    gap: 2px;
+    padding: 12px 20px 12px 24px;
+    border-top: 1.5px solid var(--ink);
+    background: #fdeceb;
+    box-shadow: inset 4px 0 0 var(--danger);
+    font-size: 14px;
+    line-height: 1.4;
+    color: #7f1d1a;
+    animation: nudge 0.35s ease;
+}
+
+@keyframes nudge {
+    20% {
+        transform: translateX(-5px);
+    }
+    40% {
+        transform: translateX(5px);
+    }
+    60% {
+        transform: translateX(-3px);
+    }
+    80% {
+        transform: translateX(3px);
+    }
+}
+
+.cell {
+    position: relative;
+    display: grid;
+    padding: 12px 20px 10px;
+    border-top: 1.5px solid var(--ink);
+    transition: background-color 0.15s;
+}
+
+.cell:focus-within {
+    background: #e3eaf5;
+    box-shadow: inset 4px 0 0 var(--signal);
+}
+
+.cell label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+.cell input {
+    width: 100%;
+    min-width: 0;
+    padding: 4px 76px 2px 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 18px;
+    color: var(--ink);
+}
+
+.cell input:-webkit-autofill {
+    -webkit-text-fill-color: var(--ink);
+    transition: background-color 600000s 0s;
+}
+
+.cell__toggle {
+    position: absolute;
+    right: 14px;
+    bottom: 10px;
+    padding: 6px;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--signal);
+    cursor: pointer;
+}
+
+.cell__toggle:hover {
+    color: var(--signal-dark);
+    text-decoration: underline;
+}
+
+.cell__toggle:focus-visible,
+.block__submit:focus-visible {
+    outline: 3px solid #7fa2ff;
+    outline-offset: -3px;
+}
+
+.block__submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 62px;
+    border: 0;
+    border-top: 1.5px solid var(--ink);
+    background: var(--signal);
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.block__submit:hover:not(:disabled) {
+    background: var(--signal-dark);
+}
+
+.block__submit:disabled {
+    cursor: progress;
+    opacity: 0.8;
+}
+
+.block__spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ---------- responsivo e acessibilidade ---------- */
+
+@media (max-width: 900px) {
+    .login {
+        grid-template-columns: 1fr;
+    }
+
+    .login__brand {
+        display: none;
+    }
+
+    .login__mobile-brand {
+        display: block;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login *,
+    .login *::before {
+        animation: none !important;
+        transition: none !important;
+    }
+}

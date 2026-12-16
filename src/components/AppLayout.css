@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Public+Sans:wght@400;600&display=swap');
+
+.app {
+    --night: #0e1b2c;
+    --line: #c9dbef;
+    --line-soft: #8fa6c0;
+    --ink: #0e1b2c;
+    --ink-soft: #4a5b70;
+    --paper: #edf0f3;
+    --sheet: #f8fafb;
+    --signal: #2447f5;
+    --signal-dark: #1b38c9;
+    --signal-light: #7fa2ff;
+    --danger: #c62d28;
+    --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: 'Public Sans', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+}
+
+.app,
+.app *,
+.app *::before,
+.app *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- barra lateral ---------- */
+
+.app__side {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    padding: 28px 0 20px;
+    background: var(--night);
+    color: #f3f7fb;
+}
+
+.app__wordmark {
+    margin: 0;
+    padding: 0 24px 28px;
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.app__nav {
+    flex: 1;
+}
+
+.app__nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.app__link {
+    display: block;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--line-soft);
+    transition: color 0.15s, background-color 0.15s;
+}
+
+.app__link:hover {
+    color: #f3f7fb;
+}
+
+.app__link[aria-current='page'] {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: inset 4px 0 0 var(--signal-light);
+}
+
+.app__link:focus-visible,
+.app__signout:focus-visible {
+    outline: 3px solid var(--signal-light);
+    outline-offset: -3px;
+}
+
+.app__user {
+    padding: 20px 24px 0;
+    border-top: 1.5px solid rgba(201, 219, 239, 0.2);
+}
+
+.app__user-name {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.app__user-email {
+    margin: 2px 0 14px;
+    font-size: 13px;
+    color: var(--line-soft);
+    overflow-wrap: anywhere;
+}
+
+.app__signout {
+    width: 100%;
+    padding: 10px;
+    border: 1.5px solid var(--line-soft);
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #f3f7fb;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+.app__signout:hover {
+    border-color: #f3f7fb;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- área de conteúdo ---------- */
+
+.app__main {
+    width: 100%;
+    max-width: 1120px;
+    padding: clamp(24px, 4vw, 56px);
+}
+
+.page__title {
+    margin: 0 0 8px;
+    font-family: var(--display);
+    font-size: clamp(40px, 5vw, 60px);
+    font-weight: 600;
+    line-height: 1;
+}
+
+.page__sub {
+    margin: 0 0 32px;
+    font-size: 16px;
+    color: var(--ink-soft);
+}
+
+.page__sub::first-letter {
+    text-transform: uppercase;
+}
+
+/* ---------- responsivo e acessibilidade ---------- */
+
+@media (max-width: 900px) {
+    .app {
+        grid-template-columns: 1fr;
+    }
+
+    .app__side {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 16px;
+        height: auto;
+        padding: 14px 16px 0;
+    }
+
+    .app__wordmark {
+        padding: 0;
+        font-size: 24px;
+    }
+
+    .app__nav {
+        order: 3;
+        flex: 0 0 100%;
+    }
+
+    .app__nav ul {
+        display: flex;
+        overflow-x: auto;
+    }
+
+    .app__link {
+        padding: 12px 14px;
+        white-space: nowrap;
+    }
+
+    .app__link[aria-current='page'] {
+        box-shadow: inset 0 -3px 0 var(--signal-light);
+    }
+
+    .app__user {
+        display: flex;
+        align-items: center;
+        margin-left: auto;
+        padding: 0;
+        border: 0;
+    }
+
+    .app__user-name,
+    .app__user-email {
+        display: none;
+    }
+
+    .app__signout {
+        width: auto;
+        padding: 8px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .app *,
+    .app *::before {
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -1,0 +1,118 @@
+/* Mesmo vocabulário do login: blocos com borda grossa e células separadas por filetes. */
+
+.sheet {
+    background: var(--sheet);
+    border: 2px solid var(--ink);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.stat {
+    padding: 22px 24px 20px;
+}
+
+.stat + .stat {
+    border-left: 1.5px solid var(--ink);
+}
+
+.stat__label {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+.stat__value {
+    margin: 0 0 10px;
+    font-family: var(--display);
+    font-size: clamp(56px, 7vw, 84px);
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.stat__link {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--signal);
+    text-decoration: none;
+}
+
+.stat__link:hover {
+    color: var(--signal-dark);
+    text-decoration: underline;
+}
+
+.stat__error {
+    margin: 0;
+    font-size: 14px;
+    color: var(--danger);
+}
+
+.import {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 16px 32px;
+    margin-top: 24px;
+    padding: 22px 24px;
+}
+
+.import__title {
+    margin: 0 0 6px;
+    font-family: var(--display);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.05;
+}
+
+.import__text {
+    max-width: 56ch;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+}
+
+.import__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 52px;
+    padding: 0 28px;
+    background: var(--signal);
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    transition: background-color 0.15s;
+}
+
+.import__button:hover {
+    background: var(--signal-dark);
+}
+
+.stat__link:focus-visible,
+.import__button:focus-visible {
+    outline: 3px solid var(--signal-light);
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat + .stat {
+        border-top: 1.5px solid var(--ink);
+        border-left: 0;
+    }
+
+    .import {
+        grid-template-columns: 1fr;
+    }
+}
